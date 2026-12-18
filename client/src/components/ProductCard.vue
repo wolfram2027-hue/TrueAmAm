@@ -56,7 +56,6 @@ export default {
   display: block;
 }
 
-/* Эффект растворения фото в тёмном фоне снизу */
 .product-image::after {
   content: '';
   position: absolute;

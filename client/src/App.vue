@@ -14,18 +14,21 @@
     <main>
       <Catalog />
     </main>
+    <Footer />
   </div>
 </template>
 
 <script>
 import Header from './components/Header.vue'
 import Catalog from './components/Catalog.vue'
+import Footer from './components/Footer.vue'
 
 export default {
   name: 'App',
   components: {
     Header,
-    Catalog
+    Catalog,
+    Footer
   }
 }
 </script>
@@ -41,12 +44,12 @@ html, body {
   width: 100%;
   margin: 0;
   padding: 0;
-  overflow-x: hidden; /* Убираем горизонтальную прокрутку */
+  overflow-x: hidden; 
 }
 
 body {
   font-family: Arial, sans-serif;
-  background-color: #ffffff; /* Белый фон для всей страницы */
+  background-color: #ffffff;
 }
 
 #app {
@@ -61,7 +64,6 @@ main {
   width: 100%;
 }
 
-/* Баннер */
 .hero-banner {
   width: 100%;
   padding: 30px 40px;
