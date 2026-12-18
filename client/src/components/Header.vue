@@ -8,8 +8,9 @@
       <nav class="nav">
         <a href="#catalog" class="nav-link">Каталог</a>
         <a href="#about" class="nav-link">О нас</a>
-        <a href="#contacts" class="nav-link">Контакты</a>
+        <a href="#contacts" class="nav-link">Админ</a>
         <a href="#login" class="nav-link">Вход</a>
+        <a href="#login" class="nav-link">Курьерам</a>
       </nav>
     </div>
   </header>
@@ -23,8 +24,8 @@ export default {
 
 <style>
 .header {
-  background-color:#Cfb9A8;
-  color:#2C2C2C;
+  background-color:#212020;
+  color:white;
   padding: 20px 10px;
   width: 100vw;
   margin-left: calc(-50vw + 50%);
@@ -48,13 +49,14 @@ export default {
 }
 
 .logo-img {
-  width: 40px !important;
-  height: 40px !important;
+  width: 60px !important;
+  height: 60px !important;
   max-width: 40px;
   max-height: 40px;
   object-fit: cover;
-  border-radius: 10%;
+  border-radius: 50%;
   flex-shrink: 0;
+  
 }
 
 .logo {
@@ -69,7 +71,7 @@ export default {
 }
 
 .nav-link {
-  color: rgb(46, 34, 23);
+  color: white;
   text-decoration: none;
   transition: opacity 0.3s;
   font-family: 'Oswald', sans-serif;

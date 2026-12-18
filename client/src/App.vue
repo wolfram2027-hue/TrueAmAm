@@ -1,18 +1,29 @@
 <template>
   <div id="app">
     <Header />
+    <section class="hero-banner">
+      <img src="/damas.jpg" alt="банер" class="hero-image">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <h1 class="hero-title">Дамас</h1>
+        <p class="hero-subtitle">Место сбора пьяных малолеток</p>
+      </div>
+    </section>
     <main>
+      <Catalog />
     </main>
   </div>
 </template>
 
 <script>
 import Header from './components/Header.vue'
+import Catalog from './components/Catalog.vue'
 
 export default {
   name: 'App',
   components: {
-    Header
+    Header,
+    Catalog
   }
 }
 </script>
@@ -26,8 +37,6 @@ export default {
 
 html, body, #app {
   width: 100%;
-  height: 100%;
-  
 }
 
 body {
@@ -43,5 +52,72 @@ body {
 
 main {
   flex: 1;
+}
+
+.hero-banner {
+  position: relative;
+  width: 100vw;
+  margin-left: calc(-50vw + 50%);
+  overflow: hidden;
+  height: 450px;
+}
+
+.hero-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1;
+}
+
+
+.hero-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: white;
+  z-index: 2;
+}
+
+.hero-title {
+  font-size: 4rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+}
+
+.hero-subtitle {
+  font-size: 1.3rem;
+  font-weight: 300;
+  letter-spacing: 2px;
+  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.7);
+}
+
+@media (max-width: 768px) {
+  .hero-banner {
+    height: 300px;
+  }
+
+  .hero-title {
+    font-size: 2.5rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1rem;
+  }
 }
 </style>
