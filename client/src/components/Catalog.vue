@@ -40,19 +40,18 @@ export default {
 
 <style scoped>
 .catalog {
-  padding: 3rem 20px;
-  background-color: #f5f5f5;
   width: 100%;
+  padding: 3rem 40px;
+  background-color: #ffffff;
 }
 
 .container {
-  max-width: 1400px;
-  margin: 0 auto;
+  width: 100%;
 }
 
 .catalog-title {
   text-align: center;
-  font-size: 2rem;
+  font-size: 3rem;
   font-weight: 600;
   margin-bottom: 2.5rem;
   color: #222;

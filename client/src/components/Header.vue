@@ -8,9 +8,7 @@
       <nav class="nav">
         <a href="#catalog" class="nav-link">Каталог</a>
         <a href="#about" class="nav-link">О нас</a>
-        <a href="#contacts" class="nav-link">Админ</a>
         <a href="#login" class="nav-link">Вход</a>
-        <a href="#login" class="nav-link">Курьерам</a>
       </nav>
     </div>
   </header>
@@ -24,9 +22,9 @@ export default {
 
 <style>
 .header {
-  background-color:#212020;
-  color:white;
-  padding: 20px 10px;
+  background-color: #212020;
+  color: white;
+  padding: 20px 40px;
   width: 100vw;
   margin-left: calc(-50vw + 50%);
   box-sizing: border-box;
@@ -35,8 +33,7 @@ export default {
 }
 
 .container {
-  max-width: 1400px;
-  margin: 0 auto;
+  width: 100%;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -45,18 +42,16 @@ export default {
 .logo-wrapper {
   display: flex;
   align-items: center;
-  gap: 12px;
+  padding: 0 60px 0 0;
 }
 
 .logo-img {
-  width: 60px !important;
-  height: 60px !important;
-  max-width: 40px;
-  max-height: 40px;
+  width: 60px;
+  height: 60px;
   object-fit: cover;
   border-radius: 50%;
   flex-shrink: 0;
-  
+  margin: 0 60px 0 0;
 }
 
 .logo {
@@ -80,5 +75,22 @@ export default {
 
 .nav-link:hover {
   opacity: 0.8;
+}
+
+@media (max-width: 768px) {
+  .header {
+    padding: 15px 20px;
+  }
+  .logo-wrapper {
+    padding: 0 30px 0 0;
+  }
+  .logo-img {
+    width: 40px;
+    height: 40px;
+    margin: 0 30px 0 0;
+  }
+  .nav {
+    gap: 1rem;
+  }
 }
 </style>

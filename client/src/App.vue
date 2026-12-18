@@ -2,11 +2,13 @@
   <div id="app">
     <Header />
     <section class="hero-banner">
-      <img src="/damas.jpg" alt="банер" class="hero-image">
-      <div class="hero-overlay"></div>
-      <div class="hero-content">
-        <h1 class="hero-title">Дамас</h1>
-        <p class="hero-subtitle">Место сбора пьяных малолеток</p>
+      <div class="hero-inner">
+        <img src="/damas.jpg" alt="банер" class="hero-image">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+          <h1 class="hero-title">ДАМАС</h1>
+          <p class="hero-subtitle">Место сбора пьяных малолеток</p>
+        </div>
       </div>
     </section>
     <main>
@@ -35,16 +37,20 @@ export default {
   box-sizing: border-box;
 }
 
-html, body, #app {
+html, body {
   width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden; /* Убираем горизонтальную прокрутку */
 }
 
 body {
   font-family: Arial, sans-serif;
-  background-color: #F9F9F9;
+  background-color: #ffffff; /* Белый фон для всей страницы */
 }
 
 #app {
+  width: 100%;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -52,21 +58,28 @@ body {
 
 main {
   flex: 1;
+  width: 100%;
 }
 
+/* Баннер */
 .hero-banner {
+  width: 100%;
+  padding: 30px 40px;
+  background-color: #ffffff;
+}
+
+.hero-inner {
+  width: 100%;
   position: relative;
-  width: 100vw;
-  margin-left: calc(-50vw + 50%);
   overflow: hidden;
-  height: 450px;
+  border-radius: 40px;
+  height: 500px;
 }
 
 .hero-image {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
   display: block;
 }
 
@@ -79,7 +92,6 @@ main {
   background: rgba(0, 0, 0, 0.5);
   z-index: 1;
 }
-
 
 .hero-content {
   position: absolute;
@@ -109,13 +121,15 @@ main {
 
 @media (max-width: 768px) {
   .hero-banner {
-    height: 300px;
+    padding: 20px;
   }
-
+  .hero-inner {
+    height: 300px;
+    border-radius: 25px;
+  }
   .hero-title {
     font-size: 2.5rem;
   }
-
   .hero-subtitle {
     font-size: 1rem;
   }

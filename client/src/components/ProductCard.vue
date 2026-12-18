@@ -28,15 +28,24 @@ export default {
 
 <style scoped>
 .product-card {
-  background: white;
+  background: #222;
+  border-radius: 16px;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
 }
 
 .product-image {
+  position: relative;
   width: 100%;
   aspect-ratio: 4/3;
-  background-color: #f0f0f0;
+  background-color: #222;
   overflow: hidden;
 }
 
@@ -45,6 +54,18 @@ export default {
   height: 100%;
   object-fit: cover;
   display: block;
+}
+
+/* Эффект растворения фото в тёмном фоне снизу */
+.product-image::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 50px;
+  background: linear-gradient(to bottom, rgba(34, 34, 34, 0), #222);
+  pointer-events: none;
 }
 
 .product-info {
@@ -58,13 +79,13 @@ export default {
   font-size: 1.1rem;
   font-weight: 700;
   margin: 0 0 0.5rem 0;
-  color: #222;
+  color: white;
   line-height: 1.3;
 }
 
 .product-description {
   font-size: 0.85rem;
-  color: #555;
+  color: rgba(255, 255, 255, 0.7);
   line-height: 1.5;
   margin: 0 0 1rem 0;
   flex: 1;
@@ -80,21 +101,22 @@ export default {
 .product-price {
   font-size: 1.2rem;
   font-weight: 700;
-  color: #222;
+  color: white;
 }
 
 .add-to-cart {
   padding: 0.5rem 1.2rem;
-  background-color: #222;
+  background-color: #eb860a;
   color: white;
   border: none;
+  border-radius: 20px;
   cursor: pointer;
   font-size: 0.85rem;
-  font-weight: 500;
+  font-weight: 600;
   transition: background-color 0.2s;
 }
 
 .add-to-cart:hover {
-  background-color: #444;
+  background-color: #e85d04;
 }
 </style>
