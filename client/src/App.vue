@@ -17,6 +17,7 @@ export default {
 </script>
 
 <style>
+html { scroll-behavior: smooth; }
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html, body { width: 100%; }
 body { font-family: Arial, sans-serif; background-color: #ffffff; }

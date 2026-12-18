@@ -1,6 +1,5 @@
 <template>
   <div>
-    <!-- Баннер -->
     <section class="hero-banner">
       <div class="hero-inner">
         <img src="/damas.jpg" alt="банер" class="hero-image">
@@ -12,7 +11,6 @@
       </div>
     </section>
 
-    <!-- Каталог -->
     <section class="catalog">
       <h2 class="catalog-title">Каталог</h2>
 
@@ -42,7 +40,6 @@ export default {
   components: { ProductCard },
   data() {
     return {
-      // Моковые данные — никаких запросов к серверу
       products: [
         { id: 1, name: 'Шаурма классическая', price: 250, image: '/images/classic.jpg', description: 'Курочка, овощи, соус' },
         { id: 2, name: 'Шаурма с сыром', price: 290, image: '/images/standart.jpg', description: 'С сыром чеддер' },
@@ -67,7 +64,6 @@ export default {
       )
     }
   }
-  // mounted() УДАЛЁН — больше никаких запросов
 }
 </script>
 

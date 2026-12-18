@@ -50,8 +50,7 @@ export default {
       if (!this.form.phone) this.errors.phone = 'Введите телефон'
       if (this.form.password.length < 6) this.errors.password = 'Минимум 6 символов'
       if (Object.keys(this.errors).length) return
-
-      // Имитация регистрации без сервера
+      
       this.success = true
       setTimeout(() => {
         this.$router.push('/login')

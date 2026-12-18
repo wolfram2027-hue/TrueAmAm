@@ -29,14 +29,13 @@ async function request(method, path, body = null) {
 }
 
 export const api = {
-  // Товары
+
   getProducts: () => request('GET', '/api/products'),
   getProduct: (id) => request('GET', `/api/products/${id}`),
   createProduct: (data) => request('POST', '/api/products', data),
   updateProduct: (id, data) => request('PUT', `/api/products/${id}`, data),
   deleteProduct: (id) => request('DELETE', `/api/products/${id}`),
 
-  // Auth
   register: (data) => request('POST', '/api/auth/register', data),
   login: (data) => request('POST', '/api/auth/login', data),
   logout: () => {

@@ -1,5 +1,5 @@
 <template>
-  <footer class="footer">
+  <footer class="footer" id="contacts">
     <div class="container">
       <div class="footer-content">
         <div class="footer-brand">
@@ -24,7 +24,7 @@
       </div>
       
       <div class="footer-bottom">
-        <p>© 2024 Дамас. Все права защищены.</p>
+        <p> 2024 Дамас. Все права защищены.</p>
       </div>
     </div>
   </footer>

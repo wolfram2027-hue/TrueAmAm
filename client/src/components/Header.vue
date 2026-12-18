@@ -8,8 +8,8 @@
 
       <nav class="nav">
         <router-link to="/" class="nav-link">Каталог</router-link>
-        <a href="#about" class="nav-link">О нас</a>
-        <a href="#contacts" class="nav-link">Контакты</a>
+        <router-link to="/about" class="nav-link">О нас</router-link>
+        <a href="#" class="nav-link" @click.prevent="scrollToContacts">Контакты</a>
       </nav>
 
       <div class="search-box">
@@ -58,6 +58,10 @@ export default {
     }
   },
   methods: {
+    scrollToContacts() {
+      const el = document.querySelector('.footer')
+      if (el) el.scrollIntoView({ behavior: 'smooth' })
+    },
     logout() {
       store.logout()
       this.$router.push('/')
