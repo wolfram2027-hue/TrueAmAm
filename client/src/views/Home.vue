@@ -41,14 +41,14 @@ export default {
   data() {
     return {
       products: [
-        { id: 1, name: 'Шаурма классическая', price: 250, image: '/images/classic.jpg', description: 'Курочка, овощи, соус' },
-        { id: 2, name: 'Шаурма с сыром', price: 290, image: '/images/standart.jpg', description: 'С сыром чеддер' },
-        { id: 3, name: 'Шаурма острая', price: 270, image: '/images/v-pite.jpg', description: 'Острая версия' },
-        { id: 4, name: 'Шаурма XXL', price: 350, image: '/images/arab.jpg', description: 'Большая порция' },
-        { id: 5, name: 'Лаваш с курицей', price: 200, image: '/images/burger.jpg', description: 'Курица в лаваше' },
-        { id: 6, name: 'Бургер Дамас', price: 320, image: '/images/hot-dog.jpg', description: 'Фирменный бургер' },
-        { id: 7, name: 'Картофель фри', price: 120, image: '/images/king.jpg', description: 'Хрустящая картошка' },
-        { id: 8, name: 'Напиток 0.5л', price: 80, image: '/images/sacura.jpg', description: 'Газированный напиток' }
+        { id: 1, name: 'Шаурма классическая', price: 250, image: '/images/classic.jpg', description: 'Сочная курица, свежие овощи, фирменный соус в тонком лаваше' },
+        { id: 2, name: 'Шаурма с сыром', price: 290, image: '/images/standart.jpg', description: 'Классическая шаурма с добавлением сыра чеддер' },
+        { id: 3, name: 'Шаурма острая', price: 270, image: '/images/v-pite.jpg', description: 'Для любителей острого: перец халапеньо и острый соус' },
+        { id: 4, name: 'Шаурма XXL', price: 350, image: '/images/arab.jpg', description: 'Увеличенная порция для самого голодного' },
+        { id: 5, name: 'Лаваш с курицей', price: 200, image: '/images/burger.jpg', description: 'Куриное филе, овощи, соус в лаваше' },
+        { id: 6, name: 'Бургер Дамас', price: 320, image: '/images/hot-dog.jpg', description: 'Фирменный бургер с котлетой из говядины' },
+        { id: 7, name: 'Картофель фри', price: 120, image: '/images/king.jpg', description: 'Хрустящий картофель с фирменной приправой' },
+        { id: 8, name: 'Напиток 0.5л', price: 80, image: '/images/sacura.jpg', description: 'Освежающий газированный напиток' }
       ],
       loading: false,
       error: null,

@@ -12,20 +12,19 @@
         <a href="#" class="nav-link" @click.prevent="scrollToContacts">Контакты</a>
       </nav>
 
-      <div class="search-box">
-        <input v-model="search" @input="$emit('search', search)" placeholder="Поиск...">
-      </div>
-
       <div class="actions">
-        <template v-if="user">
-          <router-link :to="userLink" class="nav-link">{{ userLabel }}</router-link>
-          <button class="btn-outline" @click="logout">Выйти</button>
-        </template>
-        <template v-else>
-          <router-link to="/login" class="btn-outline">Войти</router-link>
-          <router-link to="/register" class="btn-primary">Регистрация</router-link>
-        </template>
-      </div>
+  <router-link to="/cart" class="cart-btn">
+    Корзина ({{ cartCount }})
+  </router-link>
+  <template v-if="user">
+    <router-link :to="userLink" class="nav-link">{{ userLabel }}</router-link>
+    <button class="btn-outline" @click="logout">Выйти</button>
+  </template>
+  <template v-else>
+    <router-link to="/login" class="btn-outline">Войти</router-link>
+    <router-link to="/register" class="btn-primary">Регистрация</router-link>
+  </template>
+</div>
     </div>
   </header>
 </template>
