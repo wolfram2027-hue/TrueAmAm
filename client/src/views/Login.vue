@@ -13,6 +13,14 @@
           <input v-model="form.password" type="password" required>
           <span v-if="errors.password" class="err">{{ errors.password }}</span>
         </div>
+        <div class="field">
+          <label>Роль</label>
+          <select v-model="form.role">
+            <option value="client">Клиент</option>
+            <option value="courier">Курьер</option>
+            <option value="admin">Администратор</option>
+          </select>
+        </div>
         <div v-if="globalError" class="err global">{{ globalError }}</div>
         <button type="submit" class="btn">Войти</button>
       </form>
@@ -28,7 +36,7 @@ export default {
   name: 'Login',
   data() {
     return {
-      form: { email: '', password: '' },
+      form: { email: '', password: '', role: 'client' },
       errors: {},
       globalError: null
     }
@@ -42,10 +50,10 @@ export default {
       if (Object.keys(this.errors).length) return
 
       const user = {
-        id: 1,
-        name: 'Пользователь',
+        id: Date.now(),
+        name: this.form.email.split('@')[0],
         email: this.form.email,
-        role: 'client'
+        role: this.form.role
       }
       store.setUser(user)
       this.$router.push('/')
@@ -60,8 +68,8 @@ export default {
 .auth-card h1 { text-align: center; margin-bottom: 1.5rem; color: #222; text-transform: uppercase; }
 .field { margin-bottom: 1rem; }
 .field label { display: block; margin-bottom: 0.3rem; font-weight: 600; color: #222; }
-.field input { width: 100%; padding: 10px 14px; border: 2px solid #ddd; border-radius: 10px; font-size: 1rem; }
-.field input:focus { outline: none; border-color: #eb860a; }
+.field input, .field select { width: 100%; padding: 10px 14px; border: 2px solid #ddd; border-radius: 10px; font-size: 1rem; }
+.field input:focus, .field select:focus { outline: none; border-color: #eb860a; }
 .err { color: #c0392b; font-size: 0.85rem; margin-top: 0.3rem; display: block; }
 .err.global { background: #fdecea; padding: 10px; border-radius: 8px; margin-bottom: 1rem; }
 .btn { width: 100%; padding: 12px; background: #eb860a; color: white; border: none; border-radius: 20px; font-size: 1rem; font-weight: 600; cursor: pointer; margin-top: 0.5rem; }

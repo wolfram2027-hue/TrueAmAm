@@ -17,10 +17,6 @@
       </div>
 
       <div class="actions">
-        <router-link to="/profile" class="cart-btn" v-if="user">
-          🛒 <span class="count">{{ cartCount }}</span>
-        </router-link>
-
         <template v-if="user">
           <router-link :to="userLink" class="nav-link">{{ userLabel }}</router-link>
           <button class="btn-outline" @click="logout">Выйти</button>
@@ -45,15 +41,16 @@ export default {
   },
   computed: {
     user() { return store.state.user },
-    cartCount() { return store.cartCount.value },
     userLink() {
-      if (store.isAdmin.value) return '/admin'
-      if (store.isCourier.value) return '/courier'
+      if (!this.user) return '/login'
+      if (this.user.role === 'admin') return '/admin'
+      if (this.user.role === 'courier') return '/courier'
       return '/profile'
     },
     userLabel() {
-      if (store.isAdmin.value) return 'Админ'
-      if (store.isCourier.value) return 'Курьер'
+      if (!this.user) return 'Войти'
+      if (this.user.role === 'admin') return 'Админ'
+      if (this.user.role === 'courier') return 'Курьер'
       return 'Кабинет'
     }
   },
@@ -108,23 +105,6 @@ export default {
 .search-box input::placeholder { color: #aaa; }
 
 .actions { display: flex; align-items: center; gap: 10px; }
-.cart-btn {
-  position: relative;
-  color: white;
-  text-decoration: none;
-  font-size: 1.3rem;
-}
-.cart-btn .count {
-  position: absolute;
-  top: -8px; right: -10px;
-  background: #eb860a;
-  color: white;
-  font-size: 0.7rem;
-  width: 18px; height: 18px;
-  border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-  font-family: Arial;
-}
 .btn-outline {
   background: transparent;
   color: white;
